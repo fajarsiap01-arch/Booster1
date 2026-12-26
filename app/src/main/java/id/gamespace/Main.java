@@ -13,7 +13,7 @@ public class Main extends Activity {
  public void onDestroy(){Shizuku.removeBinderReceivedListener(received);Shizuku.removeBinderDeadListener(dead);Shizuku.removeRequestPermissionResultListener(result);if(control!=null)try{Shizuku.unbindUserService(args(),conn,true);}catch(Exception ignored){}io.shutdownNow();super.onDestroy();}
  int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);} void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
  GradientDrawable shape(int c,int r){GradientDrawable d=new GradientDrawable();d.setColor(c);d.setCornerRadius(dp(r));return d;}
- TextView label(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setFontFamily("sans-serif-medium");t.setTextColor(WHITE);t.setPadding(dp(12),dp(10),dp(12),dp(10));return t;}
+ TextView label(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));t.setTextColor(WHITE);t.setPadding(dp(12),dp(10),dp(12),dp(10));return t;}
  void btn(LinearLayout p,String s,Runnable action){TextView t=label(s,16);t.setBackground(shape(PANEL,12));t.setMinHeight(dp(52));t.setGravity(19);t.setCompoundDrawablesWithIntrinsicBounds(0,0,android.R.drawable.ic_media_next,0);LinearLayout.LayoutParams l=new LinearLayout.LayoutParams(-1,-2);l.setMargins(0,dp(4),0,dp(4));p.addView(t,l);t.setOnClickListener(v->action.run());}
  interface Op{String go(IControl c)throws Exception;}
  void call(Op op){IControl c=control;if(c==null){toast("Hubungkan Shizuku dahulu");return;}io.execute(()->{String s;try{s=op.go(c);if(s==null||s.isEmpty())s="Perintah selesai";}catch(Exception e){s=e.toString();}String msg=s;runOnUiThread(()->toast(msg));});}
@@ -61,7 +61,7 @@ public class Main extends Activity {
  "\\nMode aman: tidak mengubah frekuensi, resolusi global, atau batas termal."+
  "\\nProfil otomatis: "+(autoPerformance()?"Performance":"Standard")+"; skala bawaan. Profil manual tetap diprioritaskan.";
  pref.edit().putBoolean("auto_adapt",true).putString("device_report",report).apply();
- new AlertDialog.Builder(this).setTitle("Adaptasi perangkat").setMessage(report).setNegativeButton("Tutup",null).setNeutralButton("Matikan otomatis",(d,w)->pref.edit().putBoolean("auto_adapt",false).apply()).show();
+ new AlertDialog.Builder(this).setTitle("Adaptasi perangkat").setMessage(report).setNegativeButton("Tutup",null).setNeutralButton("Matikan otomatis",(dialog,w)->pref.edit().putBoolean("auto_adapt",false).apply()).show();
  }
  void launch(String p){Intent i=getPackageManager().getLaunchIntentForPackage(p);if(i!=null)startActivity(i);else toast("Game tidak ditemukan");}
  void profile(String p){
