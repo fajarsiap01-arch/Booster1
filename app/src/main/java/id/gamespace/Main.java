@@ -42,7 +42,10 @@ public class Main extends Activity {
  boolean autoPerformance(){
  android.app.ActivityManager am=(android.app.ActivityManager)getSystemService(ACTIVITY_SERVICE);
  android.app.ActivityManager.MemoryInfo mi=new android.app.ActivityManager.MemoryInfo();am.getMemoryInfo(mi);
- return !am.isLowRamDevice() && mi.totalMem>=6L*1024*1024*1024;
+ android.os.PowerManager pm=(android.os.PowerManager)getSystemService(POWER_SERVICE);
+ if(pm.isPowerSaveMode())return false;
+ if(Build.VERSION.SDK_INT>=29 && pm.getCurrentThermalStatus()>=android.os.PowerManager.THERMAL_STATUS_MODERATE)return false;
+ return !am.isLowRamDevice() && mi.totalMem>=6L*1024*1024*1024 && Runtime.getRuntime().availableProcessors()>=4;
  }
  void autoSetup(){
  SharedPreferences pref=getSharedPreferences(PREF,0);
@@ -51,7 +54,7 @@ public class Main extends Activity {
  boolean service=control!=null;
  
  String report="Android "+Build.VERSION.RELEASE+" (API "+Build.VERSION.SDK_INT+")\\n"+Build.MANUFACTURER+" "+Build.MODEL+
- "\\nRAM class: "+((android.app.ActivityManager)getSystemService(ACTIVITY_SERVICE)).getMemoryClass()+" MB (batas heap aplikasi)"+
+ "\\nHeap class: "+((android.app.ActivityManager)getSystemService(ACTIVITY_SERVICE)).getMemoryClass()+" MB (batas heap aplikasi)"+
  "\\nLayar aktif: "+Math.round(d.getRefreshRate())+" Hz"+
  "\\nOverlay: "+(overlay?"diizinkan":"butuh izin")+
  "\\nShizuku service: "+(service?"terhubung":"belum terhubung")+
