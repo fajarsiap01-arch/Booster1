@@ -597,7 +597,7 @@ private fun readDeviceTelemetry(): String {
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "$f" ]; then echo "${'"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -654,7 +654,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -776,7 +776,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "$f" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -841,7 +841,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -963,7 +963,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1142,7 +1142,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "${'"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1264,7 +1264,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "$f" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1329,7 +1329,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1451,7 +1451,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1687,7 +1687,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "$f" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1752,7 +1752,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -1874,7 +1874,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2053,7 +2053,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "$f" ]; then echo "${'"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2118,7 +2118,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2240,7 +2240,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2419,7 +2419,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "${'"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2541,7 +2541,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2777,7 +2777,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "$f"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
@@ -2956,7 +2956,7 @@ private fun detectCompatibility(context: android.content.Context): DeviceCompati
         echo '=== THERMAL ==='
         dumpsys thermalservice 2>/dev/null | head -24
         echo '=== GPU ==='
-        for f in /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/devfreq/*gpu*/cur_freq /sys/devices/platform/*gpu*/devfreq/*/cur_freq; do if [ -r "${'" ]; then echo "${'"; cat "$f"; fi; done 2>/dev/null | head -12
+        echo 'GPU frequency: unavailable without shell backend'
     """.trimIndent()
     return runShizuku(script)
 }
