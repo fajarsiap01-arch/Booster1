@@ -121,14 +121,14 @@ class AiTriggerService : Service() {
                 }
                 .addOnFailureListener { error -> report("Detection error: ${error.message ?: "unknown"}", true) }
                 .addOnCompleteListener { bitmap.recycle(); processing.set(false) }
-        }, executor)
+        }, android.os.Handler(android.os.Looper.getMainLooper()))
         projection?.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() { report("Screen capture stopped.", false); stopSelf() }
         }, null)
         display = projection?.createVirtualDisplay(
             "SpaceX-AI-Trigger", screenWidth, screenHeight, density,
             android.hardware.display.DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            reader?.surface, null, executor
+            reader?.surface, null, android.os.Handler(android.os.Looper.getMainLooper())
         )
         report("AI Trigger active · ${screenWidth}x${screenHeight} · ML Kit object detection ready.", true)
     }
