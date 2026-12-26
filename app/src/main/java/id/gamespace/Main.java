@@ -9,7 +9,7 @@ public class Main extends Activity {
  final ServiceConnection conn=new ServiceConnection(){public void onServiceConnected(ComponentName n,IBinder b){control=IControl.Stub.asInterface(b);runOnUiThread(()->refresh());}public void onServiceDisconnected(ComponentName n){control=null;runOnUiThread(()->refresh());}};
  Shizuku.UserServiceArgs args(){return new Shizuku.UserServiceArgs(new ComponentName(this,Control.class)).daemon(false).processNameSuffix("control").version(2);}
  void bind(){try{Shizuku.bindUserService(args(),conn);}catch(Exception e){toast(e.toString());}}
- public void onCreate(Bundle b){super.onCreate(b);selected=getSharedPreferences(PREF,0).getString("pkg","");getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);Shizuku.addBinderReceivedListenerSticky(received);Shizuku.addBinderDeadListener(dead);Shizuku.addRequestPermissionResultListener(result);refresh();}
+ public void onCreate(Bundle b){super.onCreate(b);android.content.SharedPreferences auto=getSharedPreferences(PREF,0);if(!auto.contains("auto_adapt"))auto.edit().putBoolean("auto_adapt",true).apply();selected=getSharedPreferences(PREF,0).getString("pkg","");getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);Shizuku.addBinderReceivedListenerSticky(received);Shizuku.addBinderDeadListener(dead);Shizuku.addRequestPermissionResultListener(result);refresh();}
  public void onDestroy(){Shizuku.removeBinderReceivedListener(received);Shizuku.removeBinderDeadListener(dead);Shizuku.removeRequestPermissionResultListener(result);if(control!=null)try{Shizuku.unbindUserService(args(),conn,true);}catch(Exception ignored){}io.shutdownNow();super.onDestroy();}
  int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);} void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
  GradientDrawable shape(int c,int r){GradientDrawable d=new GradientDrawable();d.setColor(c);d.setCornerRadius(dp(r));return d;}
@@ -39,6 +39,11 @@ public class Main extends Activity {
  void resetProfile(String p){
  new AlertDialog.Builder(this).setTitle("Reset profil?").setMessage("Hapus pilihan mode dan skala tersimpan untuk game ini. Tidak mengubah data game.").setNegativeButton("Batal",null).setPositiveButton("Reset",(d,w)->{getSharedPreferences(PREF,0).edit().remove("profile:"+p).remove("scale:"+p).apply();toast("Profil lokal direset");}).show();
  }
+ boolean autoPerformance(){
+ android.app.ActivityManager am=(android.app.ActivityManager)getSystemService(ACTIVITY_SERVICE);
+ android.app.ActivityManager.MemoryInfo mi=new android.app.ActivityManager.MemoryInfo();am.getMemoryInfo(mi);
+ return !am.isLowRamDevice() && mi.totalMem>=6L*1024*1024*1024;
+ }
  void autoSetup(){
  SharedPreferences pref=getSharedPreferences(PREF,0);
  android.view.Display d=getWindowManager().getDefaultDisplay();
@@ -51,9 +56,9 @@ public class Main extends Activity {
  "\\nOverlay: "+(overlay?"diizinkan":"butuh izin")+
  "\\nShizuku service: "+(service?"terhubung":"belum terhubung")+
  "\\nMode aman: tidak mengubah frekuensi, resolusi global, atau batas termal."+
- "\\nProfil otomatis memakai mode Standard dan skala bawaan sampai dipilih pengguna.";
+ "\\nProfil otomatis: "+(autoPerformance()?"Performance":"Standard")+"; skala bawaan. Profil manual tetap diprioritaskan.";
  pref.edit().putBoolean("auto_adapt",true).putString("device_report",report).apply();
- new AlertDialog.Builder(this).setTitle("Adaptasi perangkat").setMessage(report).setPositiveButton("Tutup",null).show();
+ new AlertDialog.Builder(this).setTitle("Adaptasi perangkat").setMessage(report).setNegativeButton("Tutup",null).setNeutralButton("Matikan otomatis",(d,w)->pref.edit().putBoolean("auto_adapt",false).apply()).show();
  }
  void launch(String p){Intent i=getPackageManager().getLaunchIntentForPackage(p);if(i!=null)startActivity(i);else toast("Game tidak ditemukan");}
  void profile(String p){
@@ -71,7 +76,7 @@ public class Main extends Activity {
  void launchProfile(String p){
  IControl c=control;if(c==null){toast("Hubungkan Shizuku dahulu atau gunakan Buka game biasa");return;}
  SharedPreferences pref=getSharedPreferences(PREF,0);
- boolean performance=pref.getBoolean("profile:"+p,false);
+ boolean performance=pref.getBoolean("profile:"+p,pref.getBoolean("auto_adapt",true)&&autoPerformance());
  String scale=pref.getString("scale:"+p,"default");
  io.execute(()->{String error=null;try{
  String a=c.mode(p,performance);if(a!=null&&!a.isEmpty())error=a;
