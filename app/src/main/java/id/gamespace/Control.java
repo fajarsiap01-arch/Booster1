@@ -56,5 +56,21 @@ public class Control extends IControl.Stub {
    return count==0?"sysfs tidak tersedia":"batas minimum dinaikkan ke maksimum: "+count+" kontrol; thermal tetap aktif";
   }catch(Exception e){String restore=clocks(false);return "gagal: "+e+"; "+restore;}
  }
+ public String capabilities(){
+  StringBuilder b=new StringBuilder("UID: ").append(android.os.Process.myUid()).append(android.os.Process.myUid()==0?" (root)":" (non-root)");
+  b.append("\nKernel: ").append(System.getProperty("os.version"));
+  b.append("\nCPU policies:");
+  File[] policies=new File("/sys/devices/system/cpu/cpufreq").listFiles(f->f.getName().startsWith("policy"));
+  if(policies==null||policies.length==0)b.append(" tidak tersedia");
+  else for(File f:policies){String base=f.getPath()+"/";b.append("\n").append(f.getName()).append(" min=").append(read(base+"scaling_min_freq")).append(" max=").append(read(base+"scaling_max_freq")).append(" governor=").append(read(base+"scaling_governor")).append(" writable=").append(new File(base+"scaling_min_freq").canWrite());}
+  b.append("\nGPU devfreq:");
+  File[] gpu=new File("/sys/class/kgsl/kgsl-3d0/devfreq").listFiles();
+  if(gpu!=null){String base="/sys/class/kgsl/kgsl-3d0/devfreq/";b.append(" KGSL min=").append(read(base+"min_freq")).append(" max=").append(read(base+"max_freq")).append(" writable=").append(new File(base+"min_freq").canWrite());}
+  else b.append(" KGSL tidak tersedia");
+  b.append("\nDevfreq lain (hanya identifikasi):");
+  File[] dev=new File("/sys/class/devfreq").listFiles();if(dev!=null)for(File f:dev)b.append("\n").append(f.getName());
+  b.append("\nWritable bukan jaminan izin SELinux atau dukungan kernel. Tidak ada perubahan sistem.");
+  return b.toString();
+ }
  public void destroy(){clocks(false);timer.shutdownNow();System.exit(0);}
 }
