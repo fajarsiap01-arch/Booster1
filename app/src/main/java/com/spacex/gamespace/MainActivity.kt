@@ -10,6 +10,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -140,7 +142,8 @@ fun SpaceXApp() {
                 }
             }
         }) { padding ->
-            Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 18.dp)) {
+            val scrollState = rememberScrollState()
+            Column(Modifier.fillMaxSize().padding(padding).then(if (page == "Games") Modifier else Modifier.verticalScroll(scrollState)).padding(horizontal = 18.dp)) {
                 Spacer(Modifier.height(18.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -209,6 +212,7 @@ fun SpaceXApp() {
                         Spacer(Modifier.height(12.dp))
                         SectionTitle("Quick performance")
                         CardBlock {
+                            OutlinedTextField(value = fpsPackage, onValueChange = { fpsPackage = it.filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' } }, label = { Text("Package game") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                             listOf("Eco", "Balanced", "Performance").forEach { mode ->
                                 Row(Modifier.fillMaxWidth().clickable { selectedMode = mode }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Text(mode, Modifier.weight(1f))
@@ -216,7 +220,13 @@ fun SpaceXApp() {
                                 }
                             }
                             Button(onClick = {
-                                output = runShizuku("cmd game mode ${if(selectedMode == "Performance") "performance" else if(selectedMode == "Eco") "battery" else "standard"}")
+                                val pkg = fpsPackage.trim()
+                                if (!pkg.matches(Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+"))) {
+                                    output = "Package game tidak valid."
+                                } else {
+                                    val mode = when (selectedMode) { "Performance" -> "performance"; "Eco" -> "battery"; else -> "standard" }
+                                    scope.launch { output = withContext(Dispatchers.IO) { runShizuku("cmd game mode $mode $pkg") } }
+                                }
                             }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Bg)) {
                                 Text("Apply Android Game Mode")
                             }
@@ -238,6 +248,7 @@ fun SpaceXApp() {
                                             Text(label, fontWeight = FontWeight.SemiBold)
                                             Text(app.packageName, color = Muted, fontSize = 10.sp)
                                         }
+                                        TextButton(onClick = { fpsPackage = app.packageName; page = "Home"; output = "Game dipilih: ${app.packageName}" }) { Text("Select", color = Accent) }
                                         TextButton(onClick = {
                                             context.packageManager.getLaunchIntentForPackage(app.packageName)?.let { context.startActivity(it) }
                                         }) { Text("Launch", color = Accent) }
