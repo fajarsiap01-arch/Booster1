@@ -4,5 +4,6 @@ interface IControl {
  String sample(String pkg);
  String downscale(String pkg, String scale);
  String clocks(boolean lock);
+ String capabilities();
  void destroy();
 }
