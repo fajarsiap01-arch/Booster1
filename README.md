@@ -1,0 +1,10 @@
+# Game Space — Android prototype
+
+Java Android project, Android 8+; build with JDK 17, Gradle 8.9 and Android SDK 35. Upload the **contents** of this ZIP to the repository root (including `.github`), then run Actions → Build APK. Download the GameSpace-debug artifact. No prebuilt APK included.
+
+## Setup
+Install Shizuku separately, start its server and grant this app permission. Select a game, grant display-over-other-apps permission, start monitor, then launch the game. Shizuku ADB mode can run permitted shell commands; root mode is needed for clock writes. On Android versions/OEMs that restrict background services or overlay permission, the monitor may stop. FPS is estimated from SurfaceFlinger presentation timestamps for a matching SurfaceView, not an in-game counter. GPU load is read from common Qualcomm KGSL nodes; unsupported or restricted nodes show —. CPU0 is current frequency, not CPU utilization. No fabricated values.
+
+Game mode and per-game render scale use Android's `cmd game` interface. Availability and behavior depend on Android version, OEM and game; errors are displayed. Render scale is a system game-mode override, not a guaranteed resolution change. `disable` removes the scale override where supported. No global display size is changed. The clock action temporarily sets available CPU policy and KGSL GPU minimum frequencies to their current kernel maximum, only when the Shizuku service runs as root. It attempts to restore original minima after 30 seconds, on manual restore, or service destruction. Kernel thermal limits are not disabled. OEMs may deny writes or override values. Stop if the device heats up; a process kill or reboot can interrupt restoration. Reboot normally to reset transient sysfs values if needed. Do not use on an unsupported device.
+
+This is an original prototype, not an exact ROG UI or feature clone. No ANGLE toggle, per-game FPS injection, or guaranteed hardware control. No device testing or CI build was performed in this environment. ZIP size is not padded; APK size depends on build outputs.
